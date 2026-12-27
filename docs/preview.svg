@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="The composer with the prompt clipboard panel floating above it">
+  <rect x="96" y="214" width="380" height="58" rx="16" fill="none" stroke="#6b7686" stroke-width="2.5"/>
+  <rect x="120" y="236" width="150" height="7" rx="3.5" fill="#8fa3b8"/>
+  <rect x="120" y="252" width="92" height="7" rx="3.5" fill="#8fa3b8" opacity="0.6"/>
+  <g transform="translate(424,192)">
+    <rect x="0" y="0" width="26" height="26" rx="7" fill="#2f7fd4"/>
+    <rect x="8" y="-3.4" width="10" height="5.2" rx="2.6" fill="#ffffff"/>
+    <rect x="6" y="10" width="14" height="2.4" rx="1.2" fill="#d7e8fa"/>
+    <rect x="6" y="15" width="9" height="2.4" rx="1.2" fill="#d7e8fa"/>
+  </g>
+  <rect x="330" y="34" width="280" height="170" rx="14" fill="none" stroke="#6b7686" stroke-width="2.5"/>
+  <rect x="350" y="54" width="86" height="9" rx="4.5" fill="#8fa3b8"/>
+  <circle cx="452" cy="58.5" r="8" fill="none" stroke="#6b7686" stroke-width="2"/>
+  <path d="M576 54 l11 11 M587 54 l-11 11" stroke="#6b7686" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="350" y="78" width="58" height="16" rx="8" fill="none" stroke="#2f7fd4" stroke-width="2"/>
+  <rect x="416" y="78" width="46" height="16" rx="8" fill="none" stroke="#6b7686" stroke-width="2"/>
+  <rect x="470" y="78" width="16" height="16" rx="8" fill="none" stroke="#6b7686" stroke-width="2"/>
+  <g>
+    <circle cx="357" cy="114" r="4" fill="#8fa3b8"/>
+    <rect x="368" y="110" width="150" height="7" rx="3.5" fill="#8fa3b8"/>
+    <path d="M536 106 l9 5 l-9 5 z" fill="#f5b942"/>
+    <circle cx="357" cy="136" r="4" fill="#8fa3b8"/>
+    <rect x="368" y="132" width="120" height="7" rx="3.5" fill="#8fa3b8"/>
+    <path d="M536 128 l9 5 l-9 5 z" fill="#f5b942"/>
+    <circle cx="357" cy="158" r="4" fill="#8fa3b8"/>
+    <rect x="368" y="154" width="164" height="7" rx="3.5" fill="#8fa3b8"/>
+    <path d="M536 150 l9 5 l-9 5 z" fill="#f5b942"/>
+  </g>
+  <rect x="350" y="176" width="240" height="14" rx="7" fill="#2f7fd4" fill-opacity="0.16" stroke="#2f7fd4" stroke-width="2"/>
+  <path d="M470 108 C 470 150, 452 168, 424 186" fill="none" stroke="#6b7686" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <path d="M424 186 l-3 -12 l11 4 z" fill="#6b7686"/>
+</svg>

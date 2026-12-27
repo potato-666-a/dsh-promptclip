@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Prompt clipboard for DSH",
+    "zh": "DSH 指令剪贴板"
+  },
+  "description": {
+    "en": "Plugins that stash prompts next to the composer and send them later.",
+    "zh": "在输入框旁边暂存指令、稍后按顺序发出的插件。"
+  },
+  "metadata": {
+    "categories": {
+      "composer": {
+        "title": {
+          "en": "Composer",
+          "zh": "输入框"
+        }
+      }
+    },
+    "labels": {
+      "offline": {
+        "title": {
+          "en": "Works offline",
+          "zh": "离线可用"
+        }
+      },
+      "no-network": {
+        "title": {
+          "en": "No network",
+          "zh": "不联网"
+        }
+      },
+      "zero-dependency": {
+        "title": {
+          "en": "No runtime dependencies",
+          "zh": "零运行时依赖"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-promptclip",
+      "title": {
+        "en": "Prompt clipboard",
+        "zh": "指令剪贴板"
+      },
+      "description": {
+        "en": "Stash prompts behind the clipboard icon at the composer's top-right corner and send them in order once the batch is ready — nothing is sent and no tokens are spent before that. The panel keeps several batches (create, rename, delete, switch), reorders by drag, edits in place on double-click, takes pasted, dropped or picked images and files (any file, like the composer itself), captures the composer's text into the clipboard with Ctrl+Shift+X, and asks whether a long paste should be stashed or sent right away. Each session has its own clipboard, restored after a restart. Delivery uses the composer's own submission path, so a busy agent queues it through DSH's native queue, and entries left unsent stay pending when you stop mid-batch.",
+        "zh": "在输入框右上角的剪贴板图标里暂存指令，攒成一批后按顺序发出，发送前不消耗任何 token。面板支持多批次（新建/改名/删除/切换）、拖拽排序、双击就地编辑、粘贴/拖入/选择图片和文件（和输入框一样，任何文件都能加）；Ctrl+Shift+X 把输入框当前内容收进剪贴板，粘贴长文本时询问存入剪贴板还是直接发送。每个会话各有一份，重启后保留。发送走输入框自己的提交路径，忙碌时由 DSH 原生队列接手，暂停或中途停止后未发的条目仍是待发送状态。"
+      },
+      "icon": "icons/dsh-promptclip.svg",
+      "author": "potato-666-a",
+      "homepage": "https://github.com/potato-666-a/dsh-promptclip#readme",
+      "repository": {
+        "url": "https://github.com/potato-666-a/dsh-promptclip"
+      },
+      "metadata": {
+        "category": "composer",
+        "labels": [
+          "offline",
+          "no-network",
+          "zero-dependency"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798368252,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}

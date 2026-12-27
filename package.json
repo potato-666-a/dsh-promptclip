@@ -1,0 +1,75 @@
+{
+  "name": "dsh-promptclip",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Stash prompts behind the composer's clipboard icon and send them in order later — batches, reordering, Ctrl+Shift+X capture, long-paste prompt, per-session storage.",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "deepseek",
+    "cordis",
+    "prompt",
+    "clipboard",
+    "composer",
+    "queue"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "potato-666-a"
+  },
+  "homepage": "https://github.com/potato-666-a/dsh-promptclip#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/potato-666-a/dsh-promptclip.git"
+  },
+  "bugs": {
+    "url": "https://github.com/potato-666-a/dsh-promptclip/issues"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "check": "node scripts/check.mjs",
+    "check:bundle": "node scripts/build-client.mjs --check",
+    "test": "node test/run.mjs",
+    "prepack": "node scripts/check.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4"
+  },
+  "dependencies": {},
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

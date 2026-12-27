@@ -1,0 +1,7 @@
+# Host half of the prompt-clipboard bundle: the standard bundle mount row. It
+# does no Host work (apply() is empty) and owns no settings namespace; all UI,
+# the send driver and storage (browser localStorage + IndexedDB) live in the
+# Client module.
+- insert:
+    - id: dsh-promptclip
+      name: dsh-promptclip

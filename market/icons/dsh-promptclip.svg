@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="Prompt clipboard">
+  <rect x="8" y="6" width="20" height="25" rx="4.5" fill="#2f7fd4"/>
+  <rect x="13" y="3.4" width="10" height="5.2" rx="2.6" fill="#ffffff"/>
+  <rect x="11.5" y="14.6" width="13" height="2" rx="1" fill="#d7e8fa"/>
+  <rect x="11.5" y="18.6" width="9" height="2" rx="1" fill="#d7e8fa"/>
+  <path d="M15.2 23.2 L21.6 26.2 L15.2 29.2 Z" fill="#f5b942"/>
+</svg>
