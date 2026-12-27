@@ -52,7 +52,9 @@ git commit -m "dsh-promptclip 0.1.0"
 gh repo create potato-666-a/dsh-promptclip --public --source . --push
 ```
 
-## 3. 发布到 npm
+## 3. 发布到 npm（可选；0.1.0 目前没发）
+
+> 0.1.0 的索引用的是 **Git 来源**（公开仓库 + 索引里的 commit），不需要 npm 账号也能在「发现」里安装。只有想改成 npm 来源时才做这一节。
 
 平台对 npm 来源的硬要求：**公开包、未弃用、`package.json` 声明了 `dsh.bundle`**。
 本项目三条都满足（`dsh.bundle.patch` 已声明，`private` 已移除）。
@@ -74,12 +76,22 @@ npm.cmd view dsh-promptclip version engines.dsh keywords
 node scripts\make-index.mjs
 ```
 
-发布时间戳默认取当前时间。如果要可复现（例如在 CI 里重跑），传入与 npm 记录一致的秒数：
+默认生成 **Git 来源**：`source: { type: "git", url: <repository.url>, commit: <HEAD> }`，发布时间戳取该提交的时间。把索引改写本身会产生一个新提交，所以想固定指向发布提交（或 tag）时显式传 `INDEX_COMMIT`：
 
 ```powershell
+$env:INDEX_COMMIT = (git rev-parse v0.1.0^{commit})   # 或 (git rev-parse HEAD)
+node scripts\make-index.mjs
+```
+
+已经发到 npm、要改用 npm 来源（`source: { "type": "npm" }`）时：
+
+```powershell
+$env:INDEX_SOURCE = "npm"
 $env:PUBLISH_TIMESTAMP = [int][double]::Parse((Get-Date -UFormat %s))
 node scripts\make-index.mjs
 ```
+
+`PUBLISH_TIMESTAMP` 也可以在任何模式下覆盖时间戳（Unix 秒）。
 
 产出：
 
@@ -115,17 +127,17 @@ market/
 1. `插件` → `实验性插件` → 打开 `自定义插件索引`（关闭它会把「发现」和 `plugin_market` 工具一起移除）。
 2. `插件` → `发现` → `添加索引源` → 粘贴第 5 步的 `index.json` URL。
 3. 搜索 `promptclip`，卡片应显示标题「指令剪贴板」、图标、作者、版本 `0.1.0`。
-4. 点 `安装` → 确认框里来源应为 `npm · dsh-promptclip@0.1.0`。
+4. 点 `安装` → 确认框里来源应为 `Git 仓库 potato-666-a/dsh-promptclip @ 97171e7…`（Git 来源时；以后改为 npm 来源会显示 `npm · dsh-promptclip@0.1.0`）。
 5. `管理索引源…` 里该源不应有报错；有报错时会显示原因和违规值的 JSON 路径。
 
 ## 7. 发布后自查
 
-- [ ] `npm view dsh-promptclip` 可见，`keywords` 含 `dsh-plugin`，`dsh.bundle` 存在
-- [ ] `npm view dsh-promptclip engines.dsh` 与本机 DSH 版本匹配（当前为 `^0.2.2-rc.5 || ^0.3.0-rc.4`，已实测 0.3.0-rc.4）
+- [ ] 索引里的 `source`：Git 来源时是 `type: "git"`、`url`、40 位 `commit`；npm 来源时 `npm view dsh-promptclip` 可见且 `dsh.bundle` 存在
+- [ ] 索引里的 `engines.dsh` 与本机 DSH 版本匹配（当前为 `^0.2.2-rc.5 || ^0.3.0-rc.4`，已实测 0.3.0-rc.4）
 - [ ] 索引 URL 在浏览器直接打开是合法 JSON，`icons/dsh-promptclip.svg` 能取到
 - [ ] 「发现」里搜索得到，卡片标题/图标/描述正确（中英各看一次）
 - [ ] 安装后插件列表出现该行的图标与标题，详情页显示 `preview.svg`，中英各一次，无「回退到 README」诊断
-- [ ] 从 npm 装回后（不再用 `link:`）功能与本地一致
+- [ ] 从索引装回后（不再用 `link:`）功能与本地一致
 
 ---
 

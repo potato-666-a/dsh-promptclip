@@ -310,11 +310,20 @@ and no tokens are spent until you press send.
 
 ## Install
 
-```
-dsh plugin add dsh-promptclip
-```
+The plugin is not on npm yet; it installs from this repository at a pinned
+commit (0.1.0 → `97171e7`). Two ways:
 
-Or add the package to the profile and name it in `dsh.profile.bundles`. The
+- **Plugin index (recommended).** In DSH open 插件 → 发现 → 添加索引源 (enable
+  the experimental 自定义插件索引 bundle first) and paste
+  `https://potato-666-a.github.io/dsh-promptclip/market/index.json`.
+  Search for `promptclip`, then 安装 — the confirmation shows the Git source
+  `potato-666-a/dsh-promptclip` at that commit. The index is
+  [market/index.json](market/index.json).
+- **From a checkout.** Add the package to the profile (a local `link:` path, or
+  a clone built with `npm run build`) and name `dsh-promptclip` in
+  `dsh.profile.bundles`.
+
+Once it is published to npm, `dsh plugin add dsh-promptclip` works too. The
 bundle declares `dsh.bundle.patch`, so it installs as a bundle and shows up in
 the plugin list with its own icon and description.
 

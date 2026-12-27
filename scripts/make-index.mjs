@@ -1,8 +1,15 @@
 /**
  * Regenerate the plugin-index entry (market/index.json) from the manifest, so
- * the name and version in the index can never drift from the package that npm
- * actually serves. Zero dependencies; run with `node scripts/make-index.mjs`.
+ * the name and version in the index can never drift from the package.
+ *
+ * The index points at Git: by default the current HEAD of this repository
+ * (`source: { type: "git", url, commit }`), which needs no npm account. Set
+ * `INDEX_SOURCE=npm` for the npm entry once the package is published there;
+ * set `INDEX_COMMIT=<40-char sha>` to pin another revision (e.g. the release
+ * tag), which is useful because the index rewrite itself becomes a new commit.
+ * Zero dependencies; run with `node scripts/make-index.mjs`.
  */
+import { execFileSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,11 +19,35 @@ const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const locales = JSON.parse(readFileSync(join(root, 'locale', 'zh.json'), 'utf8'))
 const english = JSON.parse(readFileSync(join(root, 'locale', 'en.json'), 'utf8'))
 
+/** Version source for the index: Git by default, npm when explicitly asked. */
+const sourceKind = process.env.INDEX_SOURCE === 'npm' ? 'npm' : 'git'
+let source
+let commitTime = 0
+if (sourceKind === 'npm') {
+  source = { type: 'npm' }
+} else {
+  const commit = (process.env.INDEX_COMMIT || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' })).trim()
+  if (!/^[0-9a-f]{40}$/.test(commit)) {
+    console.error(`INDEX_COMMIT / git HEAD is not a 40-char sha: ${commit || '(empty)'} — run inside the Git checkout or pin a commit`)
+    process.exit(1)
+  }
+  // DSH appends `.git#<commit>` itself when installing, so the index URL has no `.git` suffix.
+  const repoUrl = String(manifest.repository?.url ?? '').replace(/^git\+/, '').replace(/\.git$/, '')
+  if (!/^https:\/\//.test(repoUrl)) {
+    console.error(`package.json repository.url must be an https URL for a git source, got: ${repoUrl || '(empty)'}`)
+    process.exit(1)
+  }
+  commitTime = Number.parseInt(execFileSync('git', ['show', '-s', '--format=%ct', commit], { cwd: root, encoding: 'utf8' }).trim(), 10) || 0
+  source = { type: 'git', url: repoUrl, commit }
+}
+
 /** Unix seconds for the version being published; a fixed value keeps reruns stable. */
 const publishTimestamp = Number.parseInt(process.env.PUBLISH_TIMESTAMP ?? '', 10)
 const timestamp = Number.isFinite(publishTimestamp)
   ? publishTimestamp
-  : Math.floor(Date.now() / 1000)
+  : sourceKind === 'git' && commitTime > 0
+    ? commitTime
+    : Math.floor(Date.now() / 1000)
 
 const index = {
   format: 1,
@@ -55,7 +86,7 @@ const index = {
         {
           version: manifest.version,
           publishTimestamp: timestamp,
-          source: { type: 'npm' },
+          source,
           engines: { dsh: manifest.engines?.dsh ?? manifest.peerDependencies?.['@deepseek-ai/dsh'] ?? '' },
         },
       ],
@@ -128,4 +159,4 @@ assertIndex(index)
 mkdirSync(join(outDir, 'icons'), { recursive: true })
 writeFileSync(join(outDir, 'index.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8')
 copyFileSync(join(root, 'icon.svg'), join(outDir, 'icons', `${manifest.name}.svg`))
-console.log(`wrote market/index.json for ${manifest.name}@${manifest.version} (${timestamp})`)
+console.log(`wrote market/index.json for ${manifest.name}@${manifest.version} (${timestamp}) — source: ${source.type}${source.commit ? ` @ ${source.commit.slice(0, 12)}` : ''}`)

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Publishing — GitHub-only plugin index (Git source, no npm needed)
+
+- `market/index.json` now carries `source: { "type": "git", "url":
+  "https://github.com/potato-666-a/dsh-promptclip", "commit": "97171e7d…" }`,
+  so DSH can install the plugin straight from this public repository. No npm
+  account or package is involved.
+- `scripts/make-index.mjs` generates a Git source by default (commit = HEAD,
+  timestamp = that commit's time); `INDEX_SOURCE=npm` switches back to the npm
+  entry and `INDEX_COMMIT=<sha>` pins another revision.
+- `PUBLISH.md` and the README Install section describe the index URL
+  `https://potato-666-a.github.io/dsh-promptclip/market/index.json`, served by
+  GitHub Pages from `main` / root.
+
 ### Publishing — GitHub repository metadata filled in
 
 - `package.json` (`author.name`, `homepage`, `repository`, `bugs`), `LICENSE`

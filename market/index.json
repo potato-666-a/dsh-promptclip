@@ -66,9 +66,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1798368252,
+          "publishTimestamp": 1798369049,
           "source": {
-            "type": "npm"
+            "type": "git",
+            "url": "https://github.com/potato-666-a/dsh-promptclip",
+            "commit": "97171e7d7760c13c5c0fb5bd73bbbd93ba68d2d9"
           },
           "engines": {
             "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.4"
